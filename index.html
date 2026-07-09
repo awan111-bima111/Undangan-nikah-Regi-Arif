@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,9 @@
     <!-- Google Fonts: Playfair Display, Montserrat, & Sacramento -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&family=Sacramento&display=swap"
+        rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Tailwind Custom Config for Colors and Fonts -->
@@ -46,29 +49,42 @@
         html {
             scroll-behavior: smooth;
         }
+
         .fade-in-up {
             animation: fadeInUp 1.2s ease-out forwards;
         }
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(25px);
             }
+
             to {
                 opacity: 1;
                 transform: translateY(0);
             }
         }
+
         /* Custom Audio Floating Button animation */
         @keyframes pulse-slow {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
         }
+
         .animate-pulse-slow {
             animation: pulse-slow 3s infinite;
         }
     </style>
 </head>
+
 <body class="bg-cream-100 text-charcoal font-sans antialiased overflow-x-hidden">
 
     <!-- Musik Latar Belakang (Menggunakan instrumen piano romantis bebas royalti) -->
@@ -77,33 +93,40 @@
     </audio>
 
     <!-- Tombol Musik Mengambang -->
-    <button id="music-control" class="fixed bottom-6 right-6 z-50 bg-gold text-white p-4 rounded-full shadow-lg hover:bg-taupe-600 transition-all duration-300 focus:outline-none animate-pulse-slow">
+    <button id="music-control"
+        class="fixed bottom-6 right-6 z-50 bg-gold text-white p-4 rounded-full shadow-lg hover:bg-taupe-600 transition-all duration-300 focus:outline-none animate-pulse-slow">
         <i id="music-icon" class="fa-solid fa-music text-lg"></i>
     </button>
 
     <!-- Layar Sampul / Pembuka (Overlay) -->
-    <div id="welcome-screen" class="fixed inset-0 z-50 bg-cream-200 flex flex-col items-center justify-center text-center px-4 transition-all duration-1000">
+    <div id="welcome-screen"
+        class="fixed inset-0 z-50 bg-cream-200 flex flex-col items-center justify-center text-center px-4 transition-all duration-1000">
         <!-- Bingkai Estetik -->
-        <div class="border-2 border-gold/30 p-8 md:p-12 max-w-md rounded-2xl bg-cream-50/90 shadow-2xl backdrop-blur-sm relative m-4 w-full">
+        <div
+            class="border-2 border-gold/30 p-8 md:p-12 max-w-md rounded-2xl bg-cream-50/90 shadow-2xl backdrop-blur-sm relative m-4 w-full">
             <!-- Ornamen Klasik Pojok -->
             <div class="absolute top-3 left-3 text-gold/30 text-xl"><i class="fa-solid fa-wind"></i></div>
-            <div class="absolute top-3 right-3 text-gold/30 text-xl transform scale-x-[-1]"><i class="fa-solid fa-wind"></i></div>
-            
+            <div class="absolute top-3 right-3 text-gold/30 text-xl transform scale-x-[-1]"><i
+                    class="fa-solid fa-wind"></i></div>
+
             <div class="text-gold text-2xl mb-4">🕊️</div>
-            <p class="font-sans uppercase tracking-widest text-xs text-taupe-600 mb-2 font-semibold">UNDANGAN PERNIKAHAN</p>
+            <p class="font-sans uppercase tracking-widest text-xs text-taupe-600 mb-2 font-semibold">UNDANGAN PERNIKAHAN
+            </p>
             <h1 class="font-serif text-4xl md:text-5xl text-charcoal mb-4 font-bold">Reigiana & Arif</h1>
             <p class="text-xs text-taupe-500 mb-6 font-sans">Sabtu, 26 September 2026</p>
-            
+
             <!-- Personalisasi Nama Tamu -->
             <div id="guest-area" class="mb-8 p-4 bg-cream-200/50 rounded-xl border border-gold/20">
                 <p class="text-xs text-taupe-600 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
                 <h3 id="guest-name" class="font-serif text-lg font-bold text-taupe-700">Tamu Undangan</h3>
             </div>
-            
-            <p class="text-xs text-taupe-600 italic mb-6">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di momen bahagia kami.</p>
-            
+
+            <p class="text-xs text-taupe-600 italic mb-6">Tanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir
+                di momen bahagia kami.</p>
+
             <!-- Tombol Buka Undangan -->
-            <button id="btn-open" class="bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-3.5 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300 inline-flex items-center space-x-2">
+            <button id="btn-open"
+                class="bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-3.5 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300 inline-flex items-center space-x-2">
                 <i class="fa-solid fa-envelope-open mr-2"></i> BUKA UNDANGAN
             </button>
         </div>
@@ -113,7 +136,8 @@
     <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
 
         <!-- HERO SECTION -->
-        <section class="min-h-screen flex flex-col justify-between items-center bg-cover bg-center relative py-12 px-4" style="background-image: linear-gradient(rgba(253, 251, 244, 0.85), rgba(253, 251, 244, 0.95)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200');">
+        <section class="min-h-screen flex flex-col justify-between items-center bg-cover bg-center relative py-12 px-4"
+            style="background-image: linear-gradient(rgba(253, 251, 244, 0.85), rgba(253, 251, 244, 0.95)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=1200');">
             <!-- Dekorasi Atas -->
             <div class="text-center mt-6 fade-in-up">
                 <span class="text-gold text-3xl font-cursive">The Wedding of</span>
@@ -122,8 +146,10 @@
 
             <!-- Nama Pengantin Utama -->
             <div class="text-center my-auto py-12 fade-in-up">
-                <h1 class="font-serif text-5xl md:text-7xl font-bold text-charcoal tracking-wide mb-4">Reigiana <br class="md:hidden"> & <br class="md:hidden"> Arif</h1>
-                <p class="font-sans text-xs md:text-sm tracking-[0.3em] text-taupe-600 uppercase mt-4 font-semibold">26 . 09 . 2026</p>
+                <h1 class="font-serif text-5xl md:text-7xl font-bold text-charcoal tracking-wide mb-4">Reigiana <br
+                        class="md:hidden"> & <br class="md:hidden"> Arif</h1>
+                <p class="font-sans text-xs md:text-sm tracking-[0.3em] text-taupe-600 uppercase mt-4 font-semibold">26
+                    . 09 . 2026</p>
             </div>
 
             <!-- Detail Tanggal & Scroll Down -->
@@ -139,16 +165,23 @@
         <section class="py-20 px-6 bg-cream-50 text-center relative overflow-hidden">
             <!-- Ornamen Daun Estetik (SVG) -->
             <div class="absolute -left-10 -top-10 opacity-10 w-40 text-gold">
-                <svg viewBox="0 0 100 100" fill="currentColor"><path d="M10 90 Q 50 50 90 10 Q 50 10 10 90 Z"/></svg>
+                <svg viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M10 90 Q 50 50 90 10 Q 50 10 10 90 Z" />
+                </svg>
             </div>
             <div class="absolute -right-10 -bottom-10 opacity-10 w-40 text-gold transform rotate-180">
-                <svg viewBox="0 0 100 100" fill="currentColor"><path d="M10 90 Q 50 50 90 10 Q 50 10 10 90 Z"/></svg>
+                <svg viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M10 90 Q 50 50 90 10 Q 50 10 10 90 Z" />
+                </svg>
             </div>
 
-            <div class="max-w-3xl mx-auto border border-gold/20 p-8 md:p-12 rounded-3xl bg-cream-100/50 backdrop-blur-sm shadow-sm">
+            <div
+                class="max-w-3xl mx-auto border border-gold/20 p-8 md:p-12 rounded-3xl bg-cream-100/50 backdrop-blur-sm shadow-sm">
                 <div class="text-gold text-2xl mb-6">🕊️</div>
                 <h3 class="font-serif text-lg md:text-2xl italic text-taupe-700 leading-relaxed mb-6 font-medium">
-                    "Di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                    "Di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu
+                    sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa
+                    kasih dan sayang."
                 </h3>
                 <p class="font-sans text-xs tracking-wider text-taupe-500 font-bold uppercase">— QS. Ar-Rum: 21</p>
             </div>
@@ -157,24 +190,31 @@
         <!-- PROFIL MEMPELAI -->
         <section class="py-24 px-6 bg-cream-200">
             <div class="max-w-4xl mx-auto text-center">
-                <p class="text-xs uppercase tracking-widest text-taupe-500 font-semibold mb-3">Mempelai Pria & Wanita</p>
+                <p class="text-xs uppercase tracking-widest text-taupe-500 font-semibold mb-3">Mempelai Pria & Wanita
+                </p>
                 <h2 class="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">Assalamu’alaikum Wr. Wb.</h2>
                 <p class="text-sm text-taupe-600 max-w-2xl mx-auto mb-16 leading-relaxed">
-                    Tanpa mengurangi rasa hormat, izinkan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:
+                    Tanpa mengurangi rasa hormat, izinkan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara
+                    pernikahan kami:
                 </p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8 items-center relative">
                     <!-- Garis Pemisah Tengah (Hanya Desktop) -->
-                    <div class="hidden md:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gold font-cursive text-5xl">&</div>
+                    <div
+                        class="hidden md:block absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gold font-cursive text-5xl">
+                        &</div>
 
                     <!-- Mempelai Wanita -->
-                    <div class="bg-cream-50 p-8 rounded-3xl shadow-md border border-gold/10 transition-transform duration-300 hover:scale-[1.02]">
-                        <div class="w-32 h-32 bg-cream-200 mx-auto rounded-full mb-6 border-2 border-gold flex items-center justify-center shadow-inner overflow-hidden">
-                            <!-- Inisial atau Placeholder Ilustrasi Estetik -->
-                            <span class="font-serif text-gold text-4xl font-bold">R</span>
+                    <div
+                        class="bg-cream-50 p-8 rounded-3xl shadow-md border border-gold/10 transition-transform duration-300 hover:scale-[1.02]">
+                        <div
+                            class="w-32 h-32 bg-cream-200 mx-auto rounded-full mb-6 border-2 border-gold flex items-center justify-center shadow-inner overflow-hidden">
+                            <!-- Foto Mempelai Wanita -->
+                            <img src="wanita.png" alt="Reigiana Irhamna" class="w-full h-full object-cover">
                         </div>
                         <h3 class="font-serif text-2xl md:text-3xl font-bold text-gold mb-2">Reigiana Irhamna</h3>
-                        <p class="text-xs font-sans tracking-wide text-taupe-600 mb-4 font-semibold">Putri Tercinta dari:</p>
+                        <p class="text-xs font-sans tracking-wide text-taupe-600 mb-4 font-semibold">Putri Tercinta
+                            dari:</p>
                         <p class="font-serif text-base text-charcoal font-semibold">Bapak Joko Subagyo</p>
                         <p class="font-serif text-base text-charcoal font-semibold">& Ibu Ngartini</p>
                     </div>
@@ -183,12 +223,16 @@
                     <div class="block md:hidden text-gold font-cursive text-4xl my-2">&</div>
 
                     <!-- Mempelai Pria -->
-                    <div class="bg-cream-50 p-8 rounded-3xl shadow-md border border-gold/10 transition-transform duration-300 hover:scale-[1.02]">
-                        <div class="w-32 h-32 bg-cream-200 mx-auto rounded-full mb-6 border-2 border-gold flex items-center justify-center shadow-inner overflow-hidden">
-                            <span class="font-serif text-gold text-4xl font-bold">A</span>
+                    <div
+                        class="bg-cream-50 p-8 rounded-3xl shadow-md border border-gold/10 transition-transform duration-300 hover:scale-[1.02]">
+                        <div
+                            class="w-32 h-32 bg-cream-200 mx-auto rounded-full mb-6 border-2 border-gold flex items-center justify-center shadow-inner overflow-hidden">
+                            <!-- Foto Mempelai Pria -->
+                            <img src="pria.png" alt="Arif Rahman Hakim" class="w-full h-full object-cover">
                         </div>
                         <h3 class="font-serif text-2xl md:text-3xl font-bold text-gold mb-2">Arif Rahman Hakim</h3>
-                        <p class="text-xs font-sans tracking-wide text-taupe-600 mb-4 font-semibold">Putra Tercinta dari:</p>
+                        <p class="text-xs font-sans tracking-wide text-taupe-600 mb-4 font-semibold">Putra Tercinta
+                            dari:</p>
                         <p class="font-serif text-base text-charcoal font-semibold">Bapak Sugiyo</p>
                         <p class="font-serif text-base text-charcoal font-semibold">& Ibu Siti Rofiyati</p>
                     </div>
@@ -201,15 +245,17 @@
             <div class="max-w-4xl mx-auto text-center">
                 <p class="text-xs uppercase tracking-widest text-taupe-500 font-semibold mb-3">Agenda Spesial</p>
                 <h2 class="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-12">Rangkaian Acara Resepsi</h2>
-                
-                <div class="max-w-2xl mx-auto bg-cream-200 border border-gold/30 rounded-3xl p-8 md:p-12 shadow-lg relative">
+
+                <div
+                    class="max-w-2xl mx-auto bg-cream-200 border border-gold/30 rounded-3xl p-8 md:p-12 shadow-lg relative">
                     <!-- Ornamen Sudut -->
                     <div class="absolute top-4 left-4 text-gold/30"><i class="fa-solid fa-leaf"></i></div>
-                    
+
                     <div class="text-gold text-4xl mb-6"><i class="fa-regular fa-calendar-check"></i></div>
                     <h3 class="font-serif text-2xl font-bold text-charcoal mb-6">Hari & Tanggal</h3>
-                    <p class="font-sans text-lg font-bold text-taupe-700 tracking-wider mb-2">Sabtu, 26 September 2026</p>
-                    
+                    <p class="font-sans text-lg font-bold text-taupe-700 tracking-wider mb-2">Sabtu, 26 September 2026
+                    </p>
+
                     <div class="h-[1px] w-20 bg-gold/50 mx-auto my-6"></div>
 
                     <div class="text-gold text-3xl mb-4"><i class="fa-regular fa-clock"></i></div>
@@ -225,7 +271,8 @@
                     </p>
 
                     <!-- Tombol Navigasi Google Maps -->
-                    <a href="https://maps.app.goo.gl/t8sBJ3u8sANj4vpV7?g_st=ac" target="_blank" class="inline-flex items-center space-x-2 bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-3.5 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300">
+                    <a href="https://maps.app.goo.gl/t8sBJ3u8sANj4vpV7?g_st=ac" target="_blank"
+                        class="inline-flex items-center space-x-2 bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-3.5 px-8 rounded-full shadow-md hover:shadow-lg transition-all duration-300">
                         <i class="fa-solid fa-location-arrow"></i>
                         <span>BUKA LOKASI GOOGLE MAPS</span>
                     </a>
@@ -236,7 +283,8 @@
         <!-- COUNTDOWN TIMER (PENGHITUNG MUNDUR) -->
         <section class="py-16 bg-cream-200 text-charcoal text-center px-4">
             <div class="max-w-2xl mx-auto">
-                <p class="text-xs uppercase tracking-widest text-taupe-500 font-semibold mb-6">Menghitung Hari Bahagia</p>
+                <p class="text-xs uppercase tracking-widest text-taupe-500 font-semibold mb-6">Menghitung Hari Bahagia
+                </p>
                 <div class="grid grid-cols-4 gap-4 md:gap-6">
                     <div class="bg-cream-50 border border-gold/20 p-4 rounded-2xl shadow-sm">
                         <span id="days" class="font-serif text-3xl md:text-4xl font-bold text-gold">00</span>
@@ -264,7 +312,8 @@
                 <div class="text-gold text-4xl mb-4"><i class="fa-solid fa-gift"></i></div>
                 <h2 class="font-serif text-3xl md:text-4xl font-bold text-charcoal mb-4">Wedding Gift</h2>
                 <p class="text-sm text-taupe-600 max-w-md mx-auto mb-12 leading-relaxed">
-                    Bagi keluarga dan kerabat yang ingin memberikan tanda kasih, dapat melalui dompet digital atau rekening berikut:
+                    Bagi keluarga dan kerabat yang ingin memberikan tanda kasih, dapat melalui dompet digital atau
+                    rekening berikut:
                 </p>
 
                 <!-- Box Rekening -->
@@ -276,7 +325,8 @@
 
                     <div class="text-left mb-6">
                         <p class="text-xs text-taupe-500 uppercase tracking-wider mb-1">Nomor Rekening</p>
-                        <h3 id="no-rekening" class="font-serif text-2xl font-bold text-charcoal tracking-wider">1251312481</h3>
+                        <h3 id="no-rekening" class="font-serif text-2xl font-bold text-charcoal tracking-wider">
+                            1251312481</h3>
                     </div>
 
                     <div class="text-left mb-8">
@@ -285,13 +335,15 @@
                     </div>
 
                     <!-- Tombol Salin -->
-                    <button id="btn-copy" class="w-full bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-3.5 rounded-xl shadow transition-all duration-300 flex items-center justify-center space-x-2">
+                    <button id="btn-copy"
+                        class="w-full bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-3.5 rounded-xl shadow transition-all duration-300 flex items-center justify-center space-x-2">
                         <i id="copy-icon" class="fa-regular fa-copy"></i>
                         <span id="copy-text">SALIN NOMOR REKENING</span>
                     </button>
-                    
+
                     <!-- Alert Salin Berhasil (Custom Message Box) -->
-                    <div id="toast-success" class="hidden mt-4 text-center bg-green-100 text-green-800 p-2.5 rounded-lg text-xs font-semibold">
+                    <div id="toast-success"
+                        class="hidden mt-4 text-center bg-green-100 text-green-800 p-2.5 rounded-lg text-xs font-semibold">
                         Nomor rekening berhasil disalin ke papan klip!
                     </div>
                 </div>
@@ -304,13 +356,16 @@
                 <div class="text-gold text-3xl mb-3"><i class="fa-brands fa-whatsapp"></i></div>
                 <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Kirim Undangan Lewat WA</h3>
                 <p class="text-xs text-taupe-600 mb-6 leading-relaxed">
-                    Gunakan tombol di bawah ini untuk menyalin draf pesan undangan estetik yang siap Anda bagikan kepada teman-teman dan kerabat di WhatsApp.
+                    Gunakan tombol di bawah ini untuk menyalin draf pesan undangan estetik yang siap Anda bagikan kepada
+                    teman-teman dan kerabat di WhatsApp.
                 </p>
-                <button id="btn-copy-wa" class="bg-charcoal hover:bg-taupe-700 text-white font-sans text-xs tracking-widest font-bold py-3.5 px-6 rounded-xl shadow transition-all duration-300 inline-flex items-center space-x-2">
+                <button id="btn-copy-wa"
+                    class="bg-charcoal hover:bg-taupe-700 text-white font-sans text-xs tracking-widest font-bold py-3.5 px-6 rounded-xl shadow transition-all duration-300 inline-flex items-center space-x-2">
                     <i class="fa-regular fa-clipboard"></i>
                     <span>SALIN TEKS UNDANGAN WA</span>
                 </button>
-                <div id="toast-wa-success" class="hidden mt-4 text-center bg-green-100 text-green-800 p-2.5 rounded-lg text-xs font-semibold">
+                <div id="toast-wa-success"
+                    class="hidden mt-4 text-center bg-green-100 text-green-800 p-2.5 rounded-lg text-xs font-semibold">
                     Draf pesan WhatsApp berhasil disalin!
                 </div>
             </div>
@@ -331,13 +386,20 @@
                 <div class="bg-cream-50 p-8 rounded-3xl shadow-lg border border-gold/20 mb-12">
                     <form id="rsvp-form" class="space-y-6">
                         <div>
-                            <label for="name" class="block text-xs font-bold text-taupe-600 uppercase tracking-wider mb-2">Nama Lengkap</label>
-                            <input type="text" id="name" required class="w-full bg-cream-100 border border-gold/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition" placeholder="Masukkan nama Anda">
+                            <label for="name"
+                                class="block text-xs font-bold text-taupe-600 uppercase tracking-wider mb-2">Nama
+                                Lengkap</label>
+                            <input type="text" id="name" required
+                                class="w-full bg-cream-100 border border-gold/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition"
+                                placeholder="Masukkan nama Anda">
                         </div>
 
                         <div>
-                            <label for="attendance" class="block text-xs font-bold text-taupe-600 uppercase tracking-wider mb-2">Konfirmasi Kehadiran</label>
-                            <select id="attendance" required class="w-full bg-cream-100 border border-gold/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition">
+                            <label for="attendance"
+                                class="block text-xs font-bold text-taupe-600 uppercase tracking-wider mb-2">Konfirmasi
+                                Kehadiran</label>
+                            <select id="attendance" required
+                                class="w-full bg-cream-100 border border-gold/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition">
                                 <option value="" disabled selected>— Pilih Konfirmasi —</option>
                                 <option value="Hadir">Ya, Saya Akan Hadir</option>
                                 <option value="Tidak Hadir">Maaf, Saya Tidak Bisa Hadir</option>
@@ -346,11 +408,16 @@
                         </div>
 
                         <div>
-                            <label for="message" class="block text-xs font-bold text-taupe-600 uppercase tracking-wider mb-2">Pesan & Doa Restu</label>
-                            <textarea id="message" rows="4" required class="w-full bg-cream-100 border border-gold/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition" placeholder="Tuliskan ucapan dan doa terbaik Anda..."></textarea>
+                            <label for="message"
+                                class="block text-xs font-bold text-taupe-600 uppercase tracking-wider mb-2">Pesan & Doa
+                                Restu</label>
+                            <textarea id="message" rows="4" required
+                                class="w-full bg-cream-100 border border-gold/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition"
+                                placeholder="Tuliskan ucapan dan doa terbaik Anda..."></textarea>
                         </div>
 
-                        <button type="submit" class="w-full bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-4 rounded-xl shadow-md transition-all duration-300">
+                        <button type="submit"
+                            class="w-full bg-gold hover:bg-taupe-600 text-white font-sans text-xs tracking-widest font-bold py-4 rounded-xl shadow-md transition-all duration-300">
                             KIRIM UCAPAN & RSVP
                         </button>
                     </form>
@@ -358,26 +425,48 @@
 
                 <!-- Daftar Ucapan yang Muncul Secara Real-Time -->
                 <div class="bg-cream-50 p-8 rounded-3xl shadow-lg border border-gold/20">
-                    <h3 class="font-serif text-lg font-bold text-charcoal mb-6 flex items-center justify-between border-b border-gold/20 pb-4">
+                    <h3
+                        class="font-serif text-lg font-bold text-charcoal mb-6 flex items-center justify-between border-b border-gold/20 pb-4">
                         <span>Pesan & Doa Restu Terbaru</span>
-                        <span id="comment-count" class="bg-gold text-white text-xs px-3 py-1 rounded-full font-sans font-semibold">0 Pesan</span>
+                        <span id="comment-count"
+                            class="bg-gold text-white text-xs px-3 py-1 rounded-full font-sans font-semibold">3
+                            Pesan</span>
                     </h3>
-                    
+
                     <div id="comments-list" class="space-y-6 max-h-[400px] overflow-y-auto pr-2">
                         <!-- Mock data ucapan -->
-                        <div class="border-b border-gold/10 pb-4">
+                        <div class="border-b border-gold/10 pb-4 fade-in-up">
                             <div class="flex justify-between items-center mb-1">
-
+                                <h4 class="font-sans text-sm font-bold text-charcoal">Admin 1</h4>
+                                <span
+                                    class="bg-taupe-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Tidak
+                                    Hadir</span>
+                            </div>
+                            <p class="text-[10px] text-taupe-500 mb-2">2 hari yang lalu</p>
+                            <p class="text-sm text-taupe-700 leading-relaxed">Selamat menempuh hidup baru Reigiana dan
+                                Arif! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
                         </div>
 
-                        <div class="border-b border-gold/10 pb-4">
+                        <div class="border-b border-gold/10 pb-4 fade-in-up">
                             <div class="flex justify-between items-center mb-1">
-
+                                <h4 class="font-sans text-sm font-bold text-charcoal">Admin 2</h4>
+                                <span
+                                    class="bg-taupe-500 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">Tidak
+                                    Hadir</span>
+                            </div>
+                            <p class="text-[10px] text-taupe-500 mb-2">3 hari yang lalu</p>
+                            <p class="text-sm text-taupe-700 leading-relaxed">Maaf banget belum bisa hadir. Doa terbaik
+                                untuk kalian berdua yaa, bahagia selalu!</p>
                         </div>
 
-                        <div class="border-b border-gold/10 pb-4">
+                        <div class="border-b border-gold/10 pb-4 fade-in-up">
                             <div class="flex justify-between items-center mb-1">
-
+                                <h4 class="font-sans text-sm font-bold text-charcoal">Admin</h4>
+                                <span
+                                    class="bg-cream-300 text-taupe-700 text-[10px] px-2 py-0.5 rounded-full font-bold">Ragu-Ragu</span>
+                            </div>
+                            <p class="text-[10px] text-taupe-500 mb-2">3 hari yang lalu</p>
+                            <p class="text-sm text-taupe-700 leading-relaxed">Wah selamat bro! </p>
                         </div>
                     </div>
                 </div>
@@ -388,10 +477,12 @@
         <section class="py-24 bg-cream-50 border-t border-gold/20 text-center px-4">
             <div class="max-w-2xl mx-auto">
                 <p class="text-sm text-taupe-600 leading-relaxed mb-8 max-w-lg mx-auto">
-                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan
+                    memberikan doa restu kepada kedua mempelai.
                 </p>
-                <p class="text-sm font-sans tracking-widest text-taupe-500 uppercase mb-12 font-semibold">Terima kasih atas perhatian dan doa restunya.</p>
-                
+                <p class="text-sm font-sans tracking-widest text-taupe-500 uppercase mb-12 font-semibold">Terima kasih
+                    atas perhatian dan doa restunya.</p>
+
                 <p class="text-xs text-taupe-500 mb-2">Kami yang berbahagia,</p>
                 <h2 class="font-serif text-3xl font-bold text-gold mb-1">Reigiana & Arif</h2>
                 <p class="text-xs text-taupe-500 tracking-wider font-semibold uppercase">(Beserta Keluarga Besar)</p>
@@ -590,11 +681,11 @@ Terima kasih atas perhatian dan doa restunya.
             const newComment = document.createElement("div");
             newComment.className = "border-b border-gold/10 pb-4 fade-in-up";
 
-            let attendanceBadgeClass = "bg-green-100 text-green-800";
+            let attendanceBadgeClass = "bg-gold text-white";
             if (attendance === "Tidak Hadir") {
-                attendanceBadgeClass = "bg-red-100 text-red-800";
+                attendanceBadgeClass = "bg-taupe-500 text-white";
             } else if (attendance === "Ragu-Ragu") {
-                attendanceBadgeClass = "bg-yellow-100 text-yellow-800";
+                attendanceBadgeClass = "bg-cream-300 text-taupe-700";
             }
 
             newComment.innerHTML = `
@@ -619,4 +710,5 @@ Terima kasih atas perhatian dan doa restunya.
         });
     </script>
 </body>
+
 </html>
